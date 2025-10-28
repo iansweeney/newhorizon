@@ -1,0 +1,116 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+/* Animated Grid Background */
+.grid-background {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    z-index: -1;
+    transition: background-color 0.3s ease;
+}
+
+.grid-background.dark {
+    background: #000;
+}
+
+.grid-background.light {
+    background: #fff;
+}
+
+.grid-background::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-size: 50px 50px;
+    animation: grid-fade 20s ease-in-out infinite;
+    transform-origin: center center;
+    perspective: 1000px;
+    transition: background-image 0.3s ease;
+}
+
+.grid-background.dark::before {
+    background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.3) 2px, transparent 2px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.3) 2px, transparent 2px);
+}
+
+.grid-background.light::before {
+    background-image:
+        linear-gradient(to right, rgba(0, 0, 0, 0.1) 2px, transparent 2px),
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.1) 2px, transparent 2px);
+}
+
+.grid-background::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    transition: background 0.3s ease;
+}
+
+.grid-background.dark::after {
+    background: radial-gradient(circle at center, transparent 0%, rgba(0, 0, 0, 0.8) 100%);
+}
+
+.grid-background.light::after {
+    background: radial-gradient(circle at center, transparent 0%, rgba(255, 255, 255, 0.8) 100%);
+}
+
+@keyframes grid-fade {
+    0%, 100% {
+        opacity: 0.3;
+        transform: perspective(1000px) rotateX(60deg) translateZ(-100px);
+    }
+    50% {
+        opacity: 0.6;
+        transform: perspective(1000px) rotateX(60deg) translateZ(0px);
+    }
+}
+
+/* Smooth Scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Parallax Container */
+.parallax-container {
+    position: relative;
+    width: 100%;
+}
+
+/* Section Styling */
+.parallax-section {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+/* Brand Carousel Animation */
+@keyframes scroll {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+.animate-scroll {
+    animation: scroll 30s linear infinite;
+}
+
+.animate-scroll:hover {
+    animation-play-state: paused;
+}
